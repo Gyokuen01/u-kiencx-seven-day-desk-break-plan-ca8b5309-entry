@@ -17,6 +17,13 @@ Day 6 — Legs & hips, 11:00: seated marching 30 sec; ankle circles 10 each way;
 
 Day 7 — Breathing reset, 16:00: box breathing — in 4, hold 4, out 4, hold 4 — x4 rounds; shake out 30 sec; one slow neck roll each way.`;
 
+// Validate the entry gate BEFORE writing anything: 1-1000 chars, not blank.
+if (entry.length < 1 || entry.length > 1000 || entry.trim().length === 0) {
+  throw new Error(
+    `Entry gate failed: length ${entry.length} must be 1-1000 chars and non-blank`,
+  );
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
